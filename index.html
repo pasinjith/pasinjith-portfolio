@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasinjith Nimsara — Business Information Systems & Digital Product Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#040812',
+              900: '#060b19',
+              850: '#0a1124',
+              800: '#0d152a',
+              700: '#152242',
+            },
+            royal: {
+              DEFAULT: '#2563eb',
+              bright: '#38bdf8',
+              deep: '#1d4ed8',
+            },
+            champagne: {
+              DEFAULT: '#d4af37',
+              light: '#f3d27a',
+              dark: '#a6821c',
+            },
+          },
+          boxShadow: {
+            'glass': '0 16px 40px -12px rgba(4, 8, 18, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
+            'glass-light': '0 14px 34px -10px rgba(13, 21, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)',
+            'gold-glow': '0 0 36px -6px rgba(212, 175, 55, 0.35)',
+            'royal-glow': '0 16px 38px -10px rgba(37, 99, 235, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --spotlight-x: 50%;
+      --spotlight-y: 25%;
+    }
+
+    /* Ambient interactive spotlight */
+    .cursor-spotlight {
+      background: radial-gradient(
+        650px circle at var(--spotlight-x) var(--spotlight-y),
+        rgba(37, 99, 235, 0.13),
+        rgba(212, 175, 55, 0.04) 40%,
+        transparent 75%
+      );
+    }
+
+    html:not(.dark) .cursor-spotlight {
+      background: radial-gradient(
+        650px circle at var(--spotlight-x) var(--spotlight-y),
+        rgba(37, 99, 235, 0.07),
+        rgba(212, 175, 55, 0.05) 45%,
+        transparent 75%
+      );
+    }
+
+    /* Architectural mesh & subtle grid */
+    .bg-arch-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism surface utility */
+    .bento-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.35s ease,
+                  background-color 0.3s ease;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Tilt Portrait Container */
+    .portrait-stage {
+      perspective: 1100px;
+    }
+    .portrait-card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    /* Floating badge oscillation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+    .animate-float-1 { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-2 { animation: floatDelayed 6.5s ease-in-out infinite; }
+
+    /* Blinking typewriter caret */
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typewriter-caret {
+      animation: blinkCaret 0.95s infinite;
+    }
+
+    /* Modal styling */
+    dialog::backdrop {
+      background: rgba(4, 8, 18, 0.78);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Clean Print / Save CV layout */
+    @media print {
+      .no-print { display: none !important; }
+      html, body {
+        background: #ffffff !important;
+        color: #060b19 !important;
+        font-size: 10pt;
+      }
+      .bento-card {
+        background: #ffffff !important;
+        color: #060b19 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      h1, h2, h3, h4, p, span, li, a {
+        color: #060b19 !important;
+      }
+      section {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian-900 dark:text-slate-100 font-sans antialiased selection:bg-royal/25 selection:text-royal-bright overflow-x-hidden">
+
+  <!-- Interactive Cursor Spotlight & Ambient Mesh -->
+  <div class="no-print pointer-events-none fixed inset-0 z-0 cursor-spotlight"></div>
+  <div class="no-print pointer-events-none fixed inset-0 z-0 bg-arch-grid"></div>
+  <div class="no-print pointer-events-none fixed -top-40 -left-32 h-[34rem] w-[34rem] rounded-full bg-royal/15 dark:bg-royal/20 blur-[130px] z-0"></div>
+  <div class="no-print pointer-events-none fixed top-1/3 -right-40 h-[30rem] w-[30rem] rounded-full bg-champagne/10 dark:bg-champagne/15 blur-[130px] z-0"></div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" role="status" aria-live="polite"
+       class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-sm">
+    <div class="flex items-center gap-3 rounded-2xl bg-obsidian-800/95 text-white px-4 py-3.5 shadow-glass border border-champagne/40 backdrop-blur-xl text-sm font-medium">
+      <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-champagne/20 text-champagne-light">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Floating Glass Navigation Bar -->
+  <header class="no-print sticky top-3 z-40 px-3 sm:px-6">
+    <div class="max-w-6xl mx-auto rounded-2xl bg-white/80 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-glass-light dark:shadow-glass px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <div class="relative h-10 w-10 rounded-xl bg-gradient-to-br from-obsidian-800 via-royal-deep to-royal border border-champagne/60 flex items-center justify-center text-white font-display font-extrabold text-sm shadow-md group-hover:border-champagne-light transition-all">
+          <span>PN</span>
+          <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-champagne border-2 border-obsidian-900"></span>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">
+            Pasinjith Nimsara
+          </span>
+          <span class="hidden sm:block font-mono text-[11px] text-slate-500 dark:text-champagne-light/90">
+            BIS &bull; USJ
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Scroll-Spy Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 text-xs xl:text-sm font-medium">
+        <a href="#hero" data-nav="hero" class="nav-link rounded-xl px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-royal dark:hover:text-white transition-colors">Overview</a>
+        <a href="#skills" data-nav="skills" class="nav-link rounded-xl px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-royal dark:hover:text-white transition-colors">Competencies</a>
+        <a href="#projects" data-nav="projects" class="nav-link rounded-xl px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-royal dark:hover:text-white transition-colors">Projects</a>
+        <a href="#journey" data-nav="journey" class="nav-link rounded-xl px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-royal dark:hover:text-white transition-colors">Education &amp; Awards</a>
+        <a href="#contact" data-nav="contact" class="nav-link rounded-xl px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-royal dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle -->
+        <button type="button" id="theme-toggle" aria-label="Toggle Dark or Light Mode"
+                class="inline-flex items-center justify-center h-9 w-9 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-champagne-light transition-all cursor-pointer">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Print / Save CV -->
+        <button type="button" onclick="window.print()"
+                class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print / Save CV</span>
+        </button>
+
+        <!-- Direct LinkedIn CTA -->
+        <a href="https://www.linkedin.com/in/pasinjith-nimsara-7894052b4"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Open Pasinjith Nimsara LinkedIn Profile"
+           class="inline-flex items-center gap-1.5 rounded-xl bg-royal hover:bg-royal-deep text-white px-3.5 py-2 text-xs font-semibold shadow-royal-glow border border-royal-bright/30 transition-all">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu"
+                class="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 transition-colors">
+          <span class="sr-only">Open menu</span>
+          <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-white/95 dark:bg-obsidian-800/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-glass p-3 space-y-1">
+      <a href="#hero" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">Overview &amp; Bio</a>
+      <a href="#skills" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">Competency Matrix &amp; Radar</a>
+      <a href="#projects" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">Featured Projects</a>
+      <a href="#journey" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">Education, Awards &amp; Leadership</a>
+      <a href="#contact" class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">References &amp; Contact</a>
+      <div class="pt-2 border-t border-slate-200 dark:border-white/10 flex items-center gap-2">
+        <button type="button" onclick="window.print()"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 dark:bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-white">
+          <span>Print / Save CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- SECTION 1: HERO + INTERACTIVE BENTO OVERVIEW -->
+    <section id="hero" class="pt-8 pb-14 sm:pt-14 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Hero Column (7 cols) -->
+          <div class="lg:col-span-7 space-y-6 order-2 lg:order-1">
+            <!-- Status Pill -->
+            <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-royal/10 dark:bg-white/5 border border-royal/25 dark:border-champagne/30 px-4 py-1.5 text-xs font-semibold text-royal-deep dark:text-champagne-light backdrop-blur-md">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>B.ICT (Hons) / Business Information Systems &bull; USJ</span>
+            </div>
+
+            <!-- Main Headline & Dynamic Role Cycler -->
+            <div class="space-y-3">
+              <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-royal dark:text-royal-bright font-semibold">
+                Gallage Pasinjith Nimsara
+              </p>
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                Bridging Business Strategy &amp; <span class="bg-gradient-to-r from-royal via-royal-bright to-champagne-light bg-clip-text text-transparent">Digital Systems.</span>
+              </h1>
+
+              <!-- Dynamic Typewriter Line -->
+              <div class="h-8 flex items-center gap-2 text-sm sm:text-lg font-display font-bold text-slate-700 dark:text-slate-200">
+                <span class="text-champagne font-mono">&gt;</span>
+                <span id="role-typewriter">Business Information Systems Undergraduate</span>
+                <span class="typewriter-caret inline-block w-0.5 h-5 bg-royal-bright"></span>
+              </div>
+            </div>
+
+            <!-- Exact Bio from CV -->
+            <p class="text-sm sm:text-base lg:text-[1.05rem] text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              A motivated and enthusiastic undergraduate currently pursuing a degree in Business Information Systems (BIS) at the University of Sri Jayewardenepura. Interested in the intersection of business and technology, with a passion for information systems, problem-solving, and digital innovation. Eager to apply academic knowledge, develop practical skills, and contribute effectively to a professional working environment.
+            </p>
+
+            <!-- Metadata Chips -->
+            <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+              <span class="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 px-3.5 py-2 text-slate-700 dark:text-slate-200 shadow-sm">
+                <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Ingiriya, Sri Lanka</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 px-3.5 py-2 text-slate-700 dark:text-slate-200 shadow-sm">
+                <svg class="w-4 h-4 text-royal-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>12th April 2004</span>
+              </span>
+
+              <button type="button" onclick="copyText('npasinjith@gmail.com', 'Email copied: npasinjith@gmail.com')"
+                      class="no-print inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-white/5 hover:border-royal dark:hover:border-royal-bright border border-slate-200 dark:border-white/10 px-3.5 py-2 text-slate-700 dark:text-slate-200 shadow-sm transition-all cursor-pointer">
+                <svg class="w-4 h-4 text-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>npasinjith@gmail.com</span>
+              </button>
+            </div>
+
+            <!-- Primary CTA Row -->
+            <div class="no-print pt-1 flex flex-wrap items-center gap-3.5">
+              <a href="#projects"
+                 class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-royal-deep to-royal hover:from-royal hover:to-blue-500 text-white px-6 py-3.5 text-sm font-semibold shadow-royal-glow border border-royal-bright/30 transition-all">
+                <span>Explore Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <a href="https://www.linkedin.com/in/pasinjith-nimsara-7894052b4"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-white border border-slate-200 dark:border-champagne/40 px-5 py-3.5 text-sm font-semibold shadow-sm transition-all">
+                <svg class="w-4 h-4 text-[#0a66c2] dark:text-royal-bright" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                </svg>
+                <span>Connect on LinkedIn</span>
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Hero Column: Interactive 3D-Tilt Portrait Showcase (5 cols) -->
+          <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+            <div id="portrait-stage" class="portrait-stage relative w-full max-w-[330px] sm:max-w-[370px] py-3">
+              <!-- Ambient Geometric Gold & Royal Glow -->
+              <div class="no-print pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-champagne/40 via-royal/35 to-royal-bright/40 blur-xl opacity-80"></div>
+
+              <!-- 3D Tiltable Card -->
+              <div id="portrait-card-3d" class="portrait-card-3d relative rounded-[1.85rem] p-2 bg-gradient-to-br from-champagne/70 via-white/20 to-royal/60 shadow-glass">
+                <div class="relative rounded-[1.45rem] overflow-hidden bg-obsidian-800 border border-white/15">
+                  <!-- Portrait Image (_DSC2213.jpg) with clean SVG fallback -->
+                  <div class="aspect-[4/5] w-full overflow-hidden bg-obsidian-850 relative">
+                    <img
+                      id="hero-portrait-img"
+                      src="_DSC2213.jpg"
+                      alt="Gallage Pasinjith Nimsara — Formal Portrait"
+                      style="object-fit: cover; object-position: top center;"
+                      class="w-full h-full object-cover transition-transform duration-500"
+                      onerror="handlePortraitFallback(this)"
+                    />
+                    <!-- Clean Fallback SVG Monogram Frame (revealed if local preview lacks _DSC2213.jpg) -->
+                    <div id="portrait-fallback-svg" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-obsidian-900 via-obsidian-800 to-royal-deep p-6 text-center">
+                      <svg class="w-40 h-40 mb-3" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="90" y="10" width="113" height="113" rx="14" transform="rotate(45 90 10)" stroke="#d4af37" stroke-width="4" fill="#0d152a"/>
+                        <rect x="90" y="22" width="96" height="96" rx="10" transform="rotate(45 90 22)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <text x="90" y="99" text-anchor="middle" fill="#f3d27a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38">PN</text>
+                      </svg>
+                      <p class="font-display font-bold text-white text-base">Pasinjith Nimsara</p>
+                      <p class="text-xs text-champagne-light mt-1">B.ICT (Hons) / BIS &bull; USJ</p>
+                    </div>
+
+                    <!-- Subtle Vignette Overlay -->
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-transparent"></div>
+                  </div>
+
+                  <!-- Bottom Identity Bar inside Card -->
+                  <div class="relative px-5 py-4 bg-obsidian-950/90 backdrop-blur-md border-t border-white/10 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-display font-bold text-sm sm:text-base text-white">Pasinjith Nimsara</p>
+                      <p class="text-[11px] font-medium text-champagne-light">Dept. of Information Technology &bull; USJ</p>
+                    </div>
+                    <span class="rounded-xl bg-royal/25 border border-royal-bright/40 px-2.5 py-1 font-mono text-[11px] font-semibold text-royal-bright">
+                      B.ICT (Hons)
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Credential Pill 1 (Top Left) -->
+              <div class="no-print animate-float-1 absolute -top-2 -left-3 sm:-left-6 z-20 rounded-2xl bg-obsidian-800/90 text-white border border-champagne/45 backdrop-blur-xl px-3.5 py-2 shadow-glass flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-champagne/20 text-champagne-light text-xs font-bold">
+                  ★
+                </span>
+                <div class="leading-tight">
+                  <p class="text-[11px] font-bold text-champagne-light">Dhack '26 Winner</p>
+                  <p class="text-[10px] text-slate-300">2nd Runner Up &bull; Rebranding</p>
+                </div>
+              </div>
+
+              <!-- Floating Credential Pill 2 (Bottom Right) -->
+              <div class="no-print animate-float-2 absolute bottom-16 -right-3 sm:-right-6 z-20 rounded-2xl bg-obsidian-800/90 text-white border border-royal-bright/40 backdrop-blur-xl px-3.5 py-2 shadow-glass flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-royal/30 text-royal-bright">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </span>
+                <div class="leading-tight">
+                  <p class="text-[11px] font-bold text-white">CCNA Candidate</p>
+                  <p class="text-[10px] text-royal-bright">University of Moratuwa</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Quick Stats & Interactive CV Summary Bar -->
+        <div id="stats-bento" class="reveal mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bento-card rounded-2xl bg-white/80 dark:bg-obsidian-800/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Flagship Systems</p>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span class="stat-counter font-display font-extrabold text-3xl sm:text-4xl text-royal dark:text-royal-bright" data-target="3">0</span>
+              <span class="font-display font-bold text-xl text-champagne">+</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">AgriBid, Guide Me Lanka &amp; IRD UX</p>
+          </div>
+
+          <div class="bento-card rounded-2xl bg-white/80 dark:bg-obsidian-800/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Championship Honours</p>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span class="stat-counter font-display font-extrabold text-3xl sm:text-4xl text-champagne-dark dark:text-champagne-light" data-target="7">0</span>
+              <span class="font-display font-bold text-xl text-royal-bright">+</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Dhack '26, Inter-Uni &amp; Provincial Titles</p>
+          </div>
+
+          <div class="bento-card rounded-2xl bg-white/80 dark:bg-obsidian-800/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Tech &amp; Analytics Stack</p>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span class="stat-counter font-display font-extrabold text-3xl sm:text-4xl text-royal dark:text-royal-bright" data-target="9">0</span>
+              <span class="font-display font-bold text-xl text-champagne">+</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Power BI, Figma, Python, PHP, SQL</p>
+          </div>
+
+          <div class="bento-card rounded-2xl bg-white/80 dark:bg-obsidian-800/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">GCE A/L Foundation</p>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">A &bull; A &bull; B</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Accounting, Economics &amp; ICT</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE COMPETENCY MATRIX & SVG CAPABILITY RADAR -->
+    <section id="skills" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-royal dark:text-royal-bright mb-2">
+              Multidisciplinary Profile
+            </p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+              Competency Matrix &amp; Capability Radar
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+              Combining Business Information Systems analysis, full-stack web &amp; database engineering, UI/UX design, and proven team leadership.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="competency-filters" role="tablist" aria-label="Filter competencies"
+               class="no-print flex flex-wrap gap-1.5 rounded-2xl bg-slate-200/75 dark:bg-obsidian-800/90 p-1.5 border border-slate-300/60 dark:border-white/10">
+            <button type="button" data-comp-filter="All"
+                    class="comp-filter-btn active rounded-xl px-3.5 py-2 text-xs font-semibold bg-royal text-white shadow-sm transition-all cursor-pointer">
+              All
+            </button>
+            <button type="button" data-comp-filter="Data & Databases"
+                    class="comp-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              Data &amp; Databases
+            </button>
+            <button type="button" data-comp-filter="Web & Software"
+                    class="comp-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              Web &amp; Software
+            </button>
+            <button type="button" data-comp-filter="UI/UX & Product"
+                    class="comp-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              UI/UX &amp; Product
+            </button>
+            <button type="button" data-comp-filter="Leadership & Soft Skills"
+                    class="comp-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              Leadership &amp; Soft Skills
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Interactive SVG Hexagon Capability Chart (5 cols) -->
+          <div class="reveal lg:col-span-5 bento-card rounded-3xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-6 shadow-glass-light dark:shadow-glass">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Capability Radar</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Hover or tap any axis to inspect focus area</p>
+              </div>
+              <span class="rounded-lg bg-champagne/15 border border-champagne/30 px-2.5 py-1 font-mono text-[11px] font-semibold text-champagne-dark dark:text-champagne-light">
+                BIS Synergy
+              </span>
+            </div>
+
+            <!-- Interactive SVG Radar Visualization -->
+            <div class="relative flex flex-col items-center">
+              <svg id="capability-radar" viewBox="0 0 360 320" class="w-full max-w-[340px] h-auto overflow-visible" role="img" aria-label="Hexagon capability chart across six domains">
+                <defs>
+                  <linearGradient id="radarFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0.35" />
+                  </linearGradient>
+                  <linearGradient id="radarStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#f3d27a" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Concentric Hexagons (25%, 50%, 75%, 100%) centered at (180, 160), maxR = 95 -->
+                <g stroke="currentColor" class="text-slate-300 dark:text-white/10" fill="none" stroke-width="1">
+                  <polygon points="180,136.25 200.57,148.12 200.57,171.88 180,183.75 159.43,171.88 159.43,148.12" />
+                  <polygon points="180,112.5 221.14,136.25 221.14,183.75 180,207.5 138.86,183.75 138.86,136.25" />
+                  <polygon points="180,88.75 241.7,124.38 241.7,195.62 180,231.25 118.3,195.62 118.3,124.38" />
+                  <polygon points="180,65 262.27,112.5 262.27,207.5 180,255 97.73,207.5 97.73,112.5" />
+                  <!-- Axis spokes -->
+                  <line x1="180" y1="160" x2="180" y2="65" />
+                  <line x1="180" y1="160" x2="262.27" y2="112.5" />
+                  <line x1="180" y1="160" x2="262.27" y2="207.5" />
+                  <line x1="180" y1="160" x2="180" y2="255" />
+                  <line x1="180" y1="160" x2="97.73" y2="207.5" />
+                  <line x1="180" y1="160" x2="97.73" y2="112.5" />
+                </g>
+
+                <!-- Data Polygon -->
+                <polygon
+                  points="180,74.5 255.7,116.3 250.8,200.9 180,241.7 109.2,200.9 102.7,115.3"
+                  fill="url(#radarFill)"
+                  stroke="url(#radarStroke)"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Interactive Axis Nodes -->
+                <g id="radar-nodes"></g>
+
+                <!-- Axis Labels -->
+                <g class="font-display font-bold text-[10.5px] fill-slate-700 dark:fill-slate-200">
+                  <text x="180" y="48" text-anchor="middle">Business Analysis</text>
+                  <text x="272" y="108" text-anchor="start">UI/UX Design</text>
+                  <text x="272" y="216" text-anchor="start">Database Systems</text>
+                  <text x="180" y="274" text-anchor="middle">Web Development</text>
+                  <text x="88" y="216" text-anchor="end">Data Analytics</text>
+                  <text x="88" y="108" text-anchor="end">Team Leadership</text>
+                </g>
+              </svg>
+
+              <!-- Active Radar Axis Readout -->
+              <div id="radar-readout" class="w-full mt-2 rounded-2xl bg-slate-100/90 dark:bg-obsidian-900/90 border border-slate-200/80 dark:border-white/10 p-3.5 text-xs">
+                <div class="flex items-center justify-between font-semibold text-slate-900 dark:text-white mb-1">
+                  <span id="radar-axis-title">Business Analysis &amp; BIS</span>
+                  <span id="radar-axis-tag" class="font-mono text-[11px] text-royal dark:text-royal-bright">Core Discipline</span>
+                </div>
+                <p id="radar-axis-desc" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Bridging Accounting &amp; Economics (A/L Grade A) with Information Systems architecture at USJ.
+                </p>
+              </div>
+            </div>
+
+            <!-- Languages Strip -->
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Languages:</span>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-xl bg-royal/10 dark:bg-royal/20 border border-royal/25 px-3 py-1 text-xs font-semibold text-royal-deep dark:text-royal-bright">
+                  <span class="h-1.5 w-1.5 rounded-full bg-royal-bright"></span>
+                  Sinhala
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-xl bg-champagne/15 border border-champagne/30 px-3 py-1 text-xs font-semibold text-champagne-dark dark:text-champagne-light">
+                  <span class="h-1.5 w-1.5 rounded-full bg-champagne"></span>
+                  English (Diploma)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Filterable Competency Cards Grid (7 cols) -->
+          <div id="competency-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FEATURED PROJECTS SHOWCASE WITH SVG MOCKUPS & CASE-STUDY MODAL -->
+    <section id="projects" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark dark:text-champagne-light mb-2">
+              Applied Engineering &amp; Product Design
+            </p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+              Featured Projects
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+              Explore live interface previews and click any project card to open the full Problem, Solution, Team Contribution, and Recognition case study.
+            </p>
+          </div>
+
+          <!-- Project Filter Buttons -->
+          <div id="project-filters" role="group" aria-label="Filter featured projects"
+               class="no-print flex flex-wrap gap-1.5 rounded-2xl bg-slate-200/75 dark:bg-obsidian-800/90 p-1.5 border border-slate-300/60 dark:border-white/10">
+            <button type="button" data-proj-filter="All"
+                    class="proj-filter-btn active rounded-xl px-3.5 py-2 text-xs font-semibold bg-royal text-white shadow-sm transition-all cursor-pointer">
+              All
+            </button>
+            <button type="button" data-proj-filter="Full-Stack & Systems"
+                    class="proj-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              Full-Stack &amp; Systems
+            </button>
+            <button type="button" data-proj-filter="UI/UX & Rebranding"
+                    class="proj-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+              UI/UX &amp; Rebranding
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DUAL-TRACK TIMELINE (EDUCATION & QUALIFICATIONS + TROPHY ROOM & LEADERSHIP) -->
+    <section id="journey" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-royal dark:text-royal-bright mb-2">
+            Academic Credentials &amp; Distinctions
+          </p>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+            Education, Trophy Room &amp; Leadership
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Track: Education & Professional Qualifications (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-royal/15 text-royal dark:text-royal-bright border border-royal/25">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </span>
+              <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Education &amp; Credentials</h3>
+            </div>
+
+            <!-- Timeline Spine -->
+            <div class="relative pl-6 border-l-2 border-royal/30 dark:border-royal-bright/30 space-y-5">
+              <!-- Item 1 -->
+              <article class="reveal bento-card relative rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+                <span class="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full bg-royal-bright ring-4 ring-slate-50 dark:ring-obsidian-900"></span>
+                <span class="inline-block rounded-lg bg-royal/10 dark:bg-royal/20 text-royal-deep dark:text-royal-bright border border-royal/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold mb-2">
+                  2025 – Present
+                </span>
+                <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                  Bachelor of Information and Communication Technology (Honours)
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  University of Sri Jayewardenepura &bull; Department of Information Technology (Business Information Systems focus)
+                </p>
+              </article>
+
+              <!-- Item 2: CCNA -->
+              <article class="reveal bento-card relative rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-champagne/35 p-5 shadow-glass-light dark:shadow-glass">
+                <span class="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full bg-champagne ring-4 ring-slate-50 dark:ring-obsidian-900"></span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-block rounded-lg bg-champagne/15 text-champagne-dark dark:text-champagne-light border border-champagne/30 px-2.5 py-0.5 font-mono text-[11px] font-semibold">
+                    2026 – Present
+                  </span>
+                  <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Professional Qualification</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                  Cisco Certified Network Associate (CCNA)
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  University of Moratuwa
+                </p>
+              </article>
+
+              <!-- Item 3: Diploma in English -->
+              <article class="reveal bento-card relative rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+                <span class="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full bg-slate-400 dark:bg-slate-500 ring-4 ring-slate-50 dark:ring-obsidian-900"></span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-block rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold">
+                    2023
+                  </span>
+                  <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Successfully Completed</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                  Diploma in English
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  British Way English Academy, Nugegoda
+                </p>
+              </article>
+
+              <!-- Item 4: GCE A/L -->
+              <article class="reveal bento-card relative rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+                <span class="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full bg-royal ring-4 ring-slate-50 dark:ring-obsidian-900"></span>
+                <span class="inline-block rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold mb-2">
+                  2023 &bull; GCE A/L Examination
+                </span>
+                <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                  Taxila Central College, Horana
+                </h4>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <span class="rounded-lg bg-royal/10 dark:bg-royal/20 text-royal-deep dark:text-royal-bright border border-royal/25 px-2.5 py-1 text-xs font-bold">Accounting: A</span>
+                  <span class="rounded-lg bg-royal/10 dark:bg-royal/20 text-royal-deep dark:text-royal-bright border border-royal/25 px-2.5 py-1 text-xs font-bold">Economics: A</span>
+                  <span class="rounded-lg bg-champagne/15 text-champagne-dark dark:text-champagne-light border border-champagne/30 px-2.5 py-1 text-xs font-bold">ICT: B</span>
+                </div>
+              </article>
+
+              <!-- Item 5: GCE O/L -->
+              <article class="reveal bento-card relative rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+                <span class="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full bg-slate-400 dark:bg-slate-500 ring-4 ring-slate-50 dark:ring-obsidian-900"></span>
+                <span class="inline-block rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold mb-2">
+                  2020 &bull; GCE O/L Examination
+                </span>
+                <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                  Taxila Central College, Horana
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  8 A passes, 1 C pass
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right Track: Filterable Trophy Room & Extra-Curricular Leadership (7 cols) -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- Filterable Trophy Room -->
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-champagne/15 text-champagne-dark dark:text-champagne-light border border-champagne/30">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                  </span>
+                  <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Trophy Room &amp; Achievements</h3>
+                </div>
+
+                <!-- Achievement Filter Tabs -->
+                <div id="trophy-filters" class="no-print flex flex-wrap gap-1 rounded-xl bg-slate-200/75 dark:bg-obsidian-800/90 p-1 border border-slate-300/60 dark:border-white/10">
+                  <button type="button" data-trophy-filter="All"
+                          class="trophy-btn active rounded-lg px-2.5 py-1 text-xs font-semibold bg-champagne text-obsidian-950 transition-all cursor-pointer">
+                    All
+                  </button>
+                  <button type="button" data-trophy-filter="Tech & Design"
+                          class="trophy-btn rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                    Tech &amp; Design
+                  </button>
+                  <button type="button" data-trophy-filter="Sports & Championships"
+                          class="trophy-btn rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                    Sports &amp; Championships
+                  </button>
+                </div>
+              </div>
+
+              <div id="trophy-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <!-- Extra-Curricular Activities & Leadership -->
+            <div class="space-y-4">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-royal/15 text-royal dark:text-royal-bright border border-royal/25">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Leadership &amp; Extra-Curricular Activities</h3>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- University Involvement -->
+                <div class="reveal bento-card rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+                  <span class="inline-block rounded-lg bg-royal/10 dark:bg-royal/20 text-royal-deep dark:text-royal-bright px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
+                    University of Sri Jayewardenepura
+                  </span>
+                  <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-royal-bright shrink-0"></span>
+                      <span>Member, Rotaract Club, USJ</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-royal-bright shrink-0"></span>
+                      <span>Member, Student Association of Information Technology (S@IT), USJ</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-royal-bright shrink-0"></span>
+                      <span>Member, Kabaddi Team, USJ</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- School & Community Leadership -->
+                <div class="reveal bento-card rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
+                  <span class="inline-block rounded-lg bg-champagne/15 text-champagne-dark dark:text-champagne-light px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
+                    School &amp; Community
+                  </span>
+                  <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-champagne shrink-0"></span>
+                      <span>Vice Captain, Kabaddi Team (Taxila Central College)</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-champagne shrink-0"></span>
+                      <span>Member, Commerce Society, Throwball, Volleyball, Elle &amp; Athletic Teams (Taxila Central College)</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-champagne shrink-0"></span>
+                      <span>Prefect, Sri Darmodaya Damma School, Ingiriya</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ACADEMIC REFERENCES & INTERACTIVE CONTACT HUB -->
+    <section id="contact" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- Academic References -->
+        <div>
+          <div class="reveal max-w-2xl mb-8">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-royal dark:text-royal-bright mb-2">
+              Endorsements
+            </p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+              Academic References
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Ref 1: Dr. Ranil Peiris -->
+            <article class="reveal bento-card rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-6 shadow-glass-light dark:shadow-glass">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Dr. Ranil Peiris</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                    Head of Department, Department of Information Technology, University of Sri Jayewardenepura
+                  </p>
+                </div>
+                <span class="shrink-0 h-10 w-10 rounded-xl bg-royal/15 border border-royal/25 text-royal dark:text-royal-bright font-display font-bold text-xs flex items-center justify-center">
+                  RP
+                </span>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap items-center gap-2.5">
+                <a href="tel:0714277466"
+                   class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors">
+                  <span>071-427 7466</span>
+                </a>
+                <button type="button" onclick="copyText('071-427 7466', 'Phone copied: 071-427 7466')"
+                        class="no-print rounded-xl border border-slate-200 dark:border-white/10 px-2.5 py-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                  Copy
+                </button>
+
+                <a href="mailto:cranil@sjp.ac.lk"
+                   class="inline-flex items-center gap-1.5 rounded-xl bg-royal/10 dark:bg-royal/20 border border-royal/25 px-3 py-2 text-xs font-semibold text-royal-deep dark:text-royal-bright transition-colors">
+                  <span>cranil@sjp.ac.lk</span>
+                </a>
+                <button type="button" onclick="copyText('cranil@sjp.ac.lk', 'Email copied: cranil@sjp.ac.lk')"
+                        class="no-print rounded-xl border border-slate-200 dark:border-white/10 px-2.5 py-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                  Copy
+                </button>
+              </div>
+            </article>
+
+            <!-- Ref 2: Ms. R.G.S.M. Dilshani -->
+            <article class="reveal bento-card rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-6 shadow-glass-light dark:shadow-glass">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Ms. R.G.S.M. Dilshani</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                    Temporary Assistant Lecturer, Department of Information Technology, University of Sri Jayewardenepura
+                  </p>
+                </div>
+                <span class="shrink-0 h-10 w-10 rounded-xl bg-champagne/15 border border-champagne/30 text-champagne-dark dark:text-champagne-light font-display font-bold text-xs flex items-center justify-center">
+                  SD
+                </span>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap items-center gap-2.5">
+                <a href="tel:0741102556"
+                   class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors">
+                  <span>074-110 2556</span>
+                </a>
+                <button type="button" onclick="copyText('074-110 2556', 'Phone copied: 074-110 2556')"
+                        class="no-print rounded-xl border border-slate-200 dark:border-white/10 px-2.5 py-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                  Copy
+                </button>
+
+                <a href="mailto:sharmimalisha@sjp.ac.lk"
+                   class="inline-flex items-center gap-1.5 rounded-xl bg-royal/10 dark:bg-royal/20 border border-royal/25 px-3 py-2 text-xs font-semibold text-royal-deep dark:text-royal-bright transition-colors">
+                  <span>sharmimalisha@sjp.ac.lk</span>
+                </a>
+                <button type="button" onclick="copyText('sharmimalisha@sjp.ac.lk', 'Email copied: sharmimalisha@sjp.ac.lk')"
+                        class="no-print rounded-xl border border-slate-200 dark:border-white/10 px-2.5 py-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                  Copy
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Hub & Quick Message Composer -->
+        <div class="reveal rounded-3xl bg-gradient-to-br from-obsidian-950 via-obsidian-850 to-obsidian-800 text-white border border-white/10 shadow-glass p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <!-- Left Direct Channels (6 cols) -->
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-champagne-light mb-2">
+                  Get In Touch
+                </p>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
+                  Let's Build &amp; Innovate Together
+                </h2>
+                <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                  Open to internships, collaborative software &amp; data analytics projects, and UI/UX design initiatives.
+                </p>
+              </div>
+
+              <!-- Prominent LinkedIn Card -->
+              <a href="https://www.linkedin.com/in/pasinjith-nimsara-7894052b4"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="group block rounded-2xl bg-gradient-to-r from-[#0a66c2]/30 to-royal/20 hover:from-[#0a66c2]/45 hover:to-royal/35 border border-royal-bright/40 p-4 transition-all">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5">
+                    <div class="h-11 w-11 rounded-xl bg-[#0a66c2] text-white flex items-center justify-center shadow-md">
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-[11px] font-mono uppercase tracking-wider text-royal-bright">LinkedIn Profile</p>
+                      <p class="font-display font-bold text-base text-white">Pasinjith Nimsara</p>
+                      <p class="text-xs text-slate-300 truncate">linkedin.com/in/pasinjith-nimsara-7894052b4</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 inline-flex items-center gap-1 rounded-xl bg-white/10 group-hover:bg-white/20 px-3 py-2 text-xs font-semibold text-white transition-colors">
+                    <span>Open</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+
+              <!-- Direct Email & Phone Rows -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Email</p>
+                    <a href="mailto:npasinjith@gmail.com" class="block text-xs sm:text-sm font-semibold text-white truncate hover:text-royal-bright">
+                      npasinjith@gmail.com
+                    </a>
+                  </div>
+                  <button type="button" onclick="copyText('npasinjith@gmail.com', 'Email copied: npasinjith@gmail.com')"
+                          class="no-print shrink-0 rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-[11px] font-semibold text-white cursor-pointer">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Phone</p>
+                    <a href="tel:+94756137462" class="block text-xs sm:text-sm font-semibold text-white hover:text-champagne-light">
+                      +94 75 613 7462
+                    </a>
+                  </div>
+                  <button type="button" onclick="copyText('+94756137462', 'Phone copied: +94756137462')"
+                          class="no-print shrink-0 rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-[11px] font-semibold text-white cursor-pointer">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Quick Message Composer (6 cols) -->
+            <div class="no-print lg:col-span-6 rounded-2xl bg-white/[0.04] border border-white/10 p-5 sm:p-6">
+              <h3 class="font-display font-bold text-lg text-white mb-1">Quick Message Composer</h3>
+              <p class="text-xs text-slate-400 mb-4">Prepares an email draft directly addressed to <span class="text-champagne-light font-mono">npasinjith@gmail.com</span></p>
+
+              <form id="quick-message-form" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="sender-name" class="block text-xs font-medium text-slate-300 mb-1">Your Name</label>
+                    <input id="sender-name" type="text" required placeholder="e.g. Nimal Perera"
+                           class="w-full rounded-xl bg-obsidian-900/80 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-royal-bright" />
+                  </div>
+                  <div>
+                    <label for="sender-topic" class="block text-xs font-medium text-slate-300 mb-1">Subject / Topic</label>
+                    <select id="sender-topic"
+                            class="w-full rounded-xl bg-obsidian-900/80 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-royal-bright">
+                      <option value="Internship Opportunity">Internship Opportunity</option>
+                      <option value="Project Collaboration">Project Collaboration</option>
+                      <option value="UI/UX & Systems Inquiry">UI/UX &amp; Systems Inquiry</option>
+                      <option value="General Networking">General Networking</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="sender-message" class="block text-xs font-medium text-slate-300 mb-1">Message</label>
+                  <textarea id="sender-message" rows="3" required placeholder="Hello Pasinjith, I would like to connect regarding..."
+                            class="w-full rounded-xl bg-obsidian-900/80 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-royal-bright"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <button type="submit"
+                          class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-champagne-dark to-champagne hover:from-champagne hover:to-champagne-light text-obsidian-950 font-display font-bold px-5 py-2.5 text-xs sm:text-sm shadow-gold-glow transition-all cursor-pointer">
+                    <span>Open Email Draft</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </button>
+
+                  <button type="button" id="copy-draft-btn"
+                          class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 px-3.5 py-2.5 text-xs font-medium text-slate-200 transition-colors cursor-pointer">
+                    <span>Copy Draft Text</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-200/70 dark:border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>Gallage Pasinjith Nimsara &bull; Ingiriya, Sri Lanka</p>
+      <div class="flex items-center gap-4">
+        <a href="https://www.linkedin.com/in/pasinjith-nimsara-7894052b4"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="font-semibold text-royal dark:text-royal-bright hover:underline">
+          LinkedIn Profile
+        </a>
+        <span>&bull;</span>
+        <span>University of Sri Jayewardenepura</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Case Study Modal -->
+  <dialog id="case-study-modal" class="rounded-3xl border border-slate-200 dark:border-white/15 bg-white dark:bg-obsidian-850 text-slate-900 dark:text-white p-0 shadow-glass max-w-2xl w-[calc(100%-1.5rem)] m-auto">
+    <div class="p-6 sm:p-8 space-y-6">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="cs-year" class="rounded-lg bg-royal/15 text-royal-deep dark:text-royal-bright border border-royal/30 px-2.5 py-0.5 font-mono text-xs font-bold"></span>
+            <span id="cs-badge" class="hidden rounded-lg bg-champagne/20 text-champagne-dark dark:text-champagne-light border border-champagne/35 px-2.5 py-0.5 text-xs font-bold"></span>
+            <span id="cs-category" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <h3 id="cs-title" class="font-display font-extrabold text-xl sm:text-2xl leading-snug"></h3>
+        </div>
+
+        <button type="button" id="close-cs-modal" aria-label="Close modal"
+                class="rounded-xl p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Visual Preview Banner -->
+      <div id="cs-visual-preview" class="rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10"></div>
+
+      <!-- Structured Case Study Breakdown -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 p-4">
+          <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-royal dark:text-royal-bright mb-1.5">Problem Context</h4>
+          <p id="cs-problem" class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 p-4">
+          <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-champagne-dark dark:text-champagne-light mb-1.5">Solution &amp; Architecture</h4>
+          <p id="cs-solution" class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 p-4">
+          <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-1.5">Team Contribution</h4>
+          <p id="cs-role" class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 p-4">
+          <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">Impact &amp; Recognition</h4>
+          <p id="cs-impact" class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+      </div>
+
+      <!-- Tech Stack Tags -->
+      <div>
+        <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Technologies &amp; Methods</h4>
+        <div id="cs-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Footer Action -->
+      <div class="pt-3 border-t border-slate-200/80 dark:border-white/10 flex justify-end">
+        <button type="button" id="done-cs-modal"
+                class="rounded-xl bg-royal hover:bg-royal-deep text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          Close Case Study
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // 1. STRICT CV DATA STORE
+    // =========================================================================
+    const RADAR_AXES = [
+      {
+        id: 'ba',
+        label: 'Business Analysis',
+        x: 180,
+        y: 74.5,
+        tag: 'BIS Core Discipline',
+        desc: 'Bridging Accounting & Economics (A/L Grade A) with Information Systems architecture at USJ.'
+      },
+      {
+        id: 'ux',
+        label: 'UI/UX Design',
+        x: 255.7,
+        y: 116.3,
+        tag: 'Dhack \'26 2nd Runner Up',
+        desc: 'Figma prototyping, information architecture, and user-centric rebranding demonstrated in the IRD Portal Redesign.'
+      },
+      {
+        id: 'db',
+        label: 'Database Systems',
+        x: 250.8,
+        y: 200.9,
+        tag: 'SQL & Relational Schema',
+        desc: 'Structured relational modeling and transaction handling using SQL, MySQL, and PHP.'
+      },
+      {
+        id: 'web',
+        label: 'Web Development',
+        x: 180,
+        y: 241.7,
+        tag: 'Full-Stack Web Systems',
+        desc: 'Building responsive, multi-stakeholder platforms with HTML, CSS, JavaScript, PHP, and MySQL.'
+      },
+      {
+        id: 'data',
+        label: 'Data Analytics',
+        x: 109.2,
+        y: 200.9,
+        tag: 'BI & Interactive Apps',
+        desc: 'Transforming business data into actionable dashboards with Power BI, Microsoft Excel, and Python/Streamlit.'
+      },
+      {
+        id: 'lead',
+        label: 'Team Leadership',
+        x: 102.7,
+        y: 115.3,
+        tag: 'Captaincy & Coordination',
+        desc: 'Proven leadership as Kabaddi Vice Captain, Dhamma School Prefect, and collaborative project team contributor.'
+      }
+    ];
+
+    const COMPETENCIES = [
+      // Data & Databases
+      { name: 'Power BI', category: 'Data & Databases', context: 'Interactive business intelligence dashboards and KPI reporting for data-driven decisions.' },
+      { name: 'SQL and Database Design', category: 'Data & Databases', context: 'Normalized relational schema design, entity relationships, and structured query optimization.' },
+      { name: 'Microsoft Excel', category: 'Data & Databases', context: 'Financial modeling, accounting data analysis, and structured operational spreadsheets.' },
+      { name: 'Python and Streamlit', category: 'Data & Databases', context: 'Rapid interactive data web apps, analytical workflows, and Python scripting.' },
+
+      // Web & Software
+      { name: 'HTML, CSS, JavaScript', category: 'Web & Software', context: 'Responsive front-end interfaces, interactive client-side workflows, and clean semantic markup.' },
+      { name: 'PHP and MySQL', category: 'Web & Software', context: 'Server-side web application logic, user authentication, and relational database persistence.' },
+
+      // UI/UX & Product
+      { name: 'Figma / UI-UX Design', category: 'UI/UX & Product', context: 'Wireframing, design systems, and user-journey redesign (2nd Runner Up at Dhack \'26).' },
+
+      // Leadership & Soft Skills
+      { name: 'Leadership and Team Management', category: 'Leadership & Soft Skills', context: 'Guiding cross-functional student teams and athletic squads toward shared goals.' },
+      { name: 'Communication Skills', category: 'Leadership & Soft Skills', context: 'Articulate stakeholder alignment supported by a Diploma in English.' },
+      { name: 'Teamwork and Collaboration', category: 'Leadership & Soft Skills', context: 'Co-developing Ceylon Agri Bid, Guide Me Lanka, and IRD Website Redesign in agile teams.' },
+      { name: 'Event Planning and Coordination', category: 'Leadership & Soft Skills', context: 'Organizing campus initiatives with Rotaract Club and S@IT at USJ.' },
+      { name: 'Adaptability and Flexibility', category: 'Leadership & Soft Skills', context: 'Balancing B.ICT (Hons) coursework, CCNA studies, and competitive university athletics.' },
+      { name: 'Creativity and Innovation', category: 'Leadership & Soft Skills', context: 'Reimagining public service navigation and agricultural/tourism digital ecosystems.' },
+      { name: 'Decision-Making', category: 'Leadership & Soft Skills', context: 'Real-time tactical decisions under pressure in championship sports and system architecture.' }
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'ceylon-agri-bid',
+        year: '2026',
+        title: 'Ceylon Agri Bid – Smart Agricultural Bidding Platform',
+        category: 'Full-Stack & Systems',
+        badge: '',
+        summary: 'Worked with a team to develop a farmer and buyer management system that connects farmers and buyers in a single platform to easily exchange goods and services.',
+        tags: ['PHP', 'MySQL', 'Database Design', 'Web Systems'],
+        problem: 'Fragmented agricultural trade channels make it difficult for farmers and buyers to connect transparently and exchange goods and services efficiently.',
+        solution: 'Designed and developed a centralized farmer and buyer management system enabling streamlined listing, bidding, and direct exchange on one unified platform.',
+        role: 'Collaborated in a development team on relational database schema design, user management workflows, and platform implementation.',
+        impact: 'Simplifies agricultural goods and services exchange between producers and buyers within a single structured digital ecosystem.'
+      },
+      {
+        id: 'guide-me-lanka',
+        year: '2025',
+        title: 'Guide Me Lanka – Smart Tourism Platform',
+        category: 'Full-Stack & Systems',
+        badge: '',
+        summary: 'Worked with a team to develop a smart tourism trip planning and tourism management system that simplifies traveling in different places in Sri Lanka by providing all related services and coordinating them to work collectively.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'Systems Architecture'],
+        problem: 'Travelers exploring multiple destinations across Sri Lanka face disconnected booking, itinerary planning, and local tourism service coordination.',
+        solution: 'Built a smart tourism trip planning and management platform that integrates essential travel services and coordinates them collectively for seamless journeys.',
+        role: 'Worked collaboratively on system architecture, interactive trip-planning user flows, and front-end web engineering.',
+        impact: 'Unifies multi-destination trip planning and service coordination into an accessible, traveler-friendly digital experience.'
+      },
+      {
+        id: 'ird-redesign',
+        year: '2025',
+        title: 'IRD Website Redesign & Rebranding',
+        category: 'UI/UX & Rebranding',
+        badge: '2nd Runner Up – Dhack \'26',
+        summary: 'Collaborated with a team to redesign and rebrand the Sri Lanka Inland Revenue Department website, focusing on improving user experience, website navigation, and overall design to provide users with easier access to information and online services.',
+        tags: ['Figma', 'UI/UX Design', 'Rebranding'],
+        problem: 'Complex information hierarchies and dated visual navigation created friction for citizens seeking tax guidelines and online services.',
+        solution: 'Created a modern, accessible UI/UX redesign and visual identity overhaul with clear navigation pathways and streamlined digital service access.',
+        role: 'Collaborated with the team on UX research, information architecture restructuring, visual rebranding, and interactive Figma prototypes.',
+        impact: 'Awarded 2nd Runner Up in the Rebranding Category at Dhack \'26 organized by S@IT, University of Sri Jayewardenepura.'
+      }
+    ];
+
+    const ACHIEVEMENTS = [
+      {
+        title: '2nd Runner Up – Rebranding Category, Dhack \'26',
+        org: 'Student Association of Information Technology (S@IT), University of Sri Jayewardenepura',
+        year: '2026',
+        category: 'Tech & Design',
+        highlight: true
+      },
+      {
+        title: 'Inter University Kabaddi Championship',
+        org: 'Runner Up',
+        year: '2026',
+        category: 'Sports & Championships',
+        highlight: true
+      },
+      {
+        title: 'Western Province Kabaddi Championship',
+        org: 'Champions (2019) & 3rd Place (2021)',
+        year: '2019, 2021',
+        category: 'Sports & Championships',
+        highlight: false
+      },
+      {
+        title: 'Western Province Elle Championship',
+        org: 'Champions',
+        year: '2021',
+        category: 'Sports & Championships',
+        highlight: false
+      },
+      {
+        title: 'Kalutara District Kabaddi Championship',
+        org: 'Champions',
+        year: '2019, 2021',
+        category: 'Sports & Championships',
+        highlight: false
+      },
+      {
+        title: 'Horana Educational Zone Kabaddi Championship',
+        org: 'Champions',
+        year: '2018, 2019, 2021',
+        category: 'Sports & Championships',
+        highlight: false
+      },
+      {
+        title: 'Horana Educational Division Kabaddi Championship',
+        org: 'Champions',
+        year: '2018, 2019, 2021',
+        category: 'Sports & Championships',
+        highlight: false
+      }
+    ];
+
+    // =========================================================================
+    // 2. CUSTOM SVG UI MOCKUPS FOR EACH PROJECT CARD
+    // =========================================================================
+    function getProjectMockupSVG(projectId) {
+      if (projectId === 'ceylon-agri-bid') {
+        return `
+          <svg viewBox="0 0 400 185" class="w-full h-44 object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="185" fill="#081226"/>
+            <circle cx="340" cy="25" r="70" fill="#10b981" fill-opacity="0.14"/>
+            <circle cx="60" cy="165" r="70" fill="#2563eb" fill-opacity="0.18"/>
+            <!-- Browser Window -->
+            <rect x="20" y="18" width="360" height="150" rx="12" fill="#0d1933" stroke="#1e3a6e" stroke-width="1.2"/>
+            <circle cx="36" cy="31" r="3.5" fill="#ef4444"/>
+            <circle cx="48" cy="31" r="3.5" fill="#f59e0b"/>
+            <circle cx="60" cy="31" r="3.5" fill="#10b981"/>
+            <rect x="82" y="26" width="140" height="10" rx="5" fill="#172a52"/>
+            <!-- Auction Cards -->
+            <rect x="34" y="48" width="160" height="50" rx="8" fill="#122447" stroke="#10b981" stroke-opacity="0.45"/>
+            <text x="44" y="66" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">LIVE BID &bull; PADDY HARVEST</text>
+            <text x="44" y="83" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Farmer &harr; Buyer Exchange</text>
+            <rect x="34" y="106" width="160" height="48" rx="8" fill="#122447" stroke="#2563eb" stroke-opacity="0.45"/>
+            <text x="44" y="124" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">VERIFIED PRODUCE LOT</text>
+            <text x="44" y="141" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Direct Market Settlement</text>
+            <!-- Right Chart Panel -->
+            <rect x="206" y="48" width="160" height="106" rx="8" fill="#102040" stroke="#d4af37" stroke-opacity="0.35"/>
+            <text x="218" y="66" fill="#f3d27a" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">ACTIVE BIDS INDEX</text>
+            <polyline points="218,132 246,114 274,120 304,92 332,98 354,76" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="354" cy="76" r="4" fill="#f3d27a"/>
+            <rect x="218" y="138" width="66" height="9" rx="4" fill="#2563eb"/>
+            <rect x="290" y="138" width="64" height="9" rx="4" fill="#1e3a6e"/>
+          </svg>
+        `;
+      }
+
+      if (projectId === 'guide-me-lanka') {
+        return `
+          <svg viewBox="0 0 400 185" class="w-full h-44 object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="185" fill="#071326"/>
+            <circle cx="320" cy="145" r="80" fill="#38bdf8" fill-opacity="0.16"/>
+            <rect x="20" y="18" width="360" height="150" rx="12" fill="#0d1b36" stroke="#1e3a6e" stroke-width="1.2"/>
+            <circle cx="36" cy="31" r="3.5" fill="#ef4444"/>
+            <circle cx="48" cy="31" r="3.5" fill="#f59e0b"/>
+            <circle cx="60" cy="31" r="3.5" fill="#10b981"/>
+            <!-- Route Map Canvas -->
+            <rect x="34" y="46" width="185" height="108" rx="9" fill="#0a162e" stroke="#38bdf8" stroke-opacity="0.35"/>
+            <path d="M62,134 C82,106 115,112 132,86 C148,62 172,72 192,58" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <circle cx="62" cy="134" r="5" fill="#f3d27a"/>
+            <circle cx="132" cy="86" r="5" fill="#38bdf8"/>
+            <circle cx="192" cy="58" r="5" fill="#10b981"/>
+            <text x="46" y="64" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">MULTI-DESTINATION ROUTE</text>
+            <!-- Itinerary Coordinator -->
+            <rect x="230" y="46" width="136" height="32" rx="7" fill="#13264d"/>
+            <text x="240" y="60" fill="#f3d27a" font-family="JetBrains Mono, monospace" font-size="8">01. TRIP PLANNER</text>
+            <text x="240" y="71" fill="#ffffff" font-family="Inter, sans-serif" font-size="9" font-weight="600">Colombo &rarr; Kandy &rarr; Ella</text>
+            <rect x="230" y="84" width="136" height="32" rx="7" fill="#13264d"/>
+            <text x="240" y="98" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8">02. UNIFIED SERVICES</text>
+            <text x="240" y="109" fill="#ffffff" font-family="Inter, sans-serif" font-size="9" font-weight="600">Stays, Guides &amp; Transit</text>
+            <rect x="230" y="122" width="136" height="32" rx="7" fill="#1d4ed8"/>
+            <text x="298" y="141" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Coordinated Itinerary</text>
+          </svg>
+        `;
+      }
+
+      // IRD Website Redesign & Rebranding
+      return `
+        <svg viewBox="0 0 400 185" class="w-full h-44 object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="185" fill="#091124"/>
+          <circle cx="80" cy="30" r="75" fill="#d4af37" fill-opacity="0.16"/>
+          <rect x="20" y="18" width="360" height="150" rx="12" fill="#0f1b38" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+          <circle cx="36" cy="31" r="3.5" fill="#ef4444"/>
+          <circle cx="48" cy="31" r="3.5" fill="#f59e0b"/>
+          <circle cx="60" cy="31" r="3.5" fill="#10b981"/>
+          <rect x="265" y="25" width="100" height="12" rx="6" fill="#d4af37" fill-opacity="0.22"/>
+          <text x="315" y="33.5" text-anchor="middle" fill="#f3d27a" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">DHACK '26 AWARD</text>
+          <!-- Clean Gov Portal Hero Banner -->
+          <rect x="34" y="46" width="332" height="46" rx="8" fill="#162954" stroke="#38bdf8" stroke-opacity="0.3"/>
+          <text x="46" y="65" fill="#f3d27a" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800">INLAND REVENUE DEPARTMENT — UX REBRAND</text>
+          <text x="46" y="80" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="8.5">Streamlined Citizen Navigation &amp; Digital Tax Portal</text>
+          <!-- 3 Service Cards -->
+          <rect x="34" y="100" width="104" height="54" rx="8" fill="#132347" stroke="#ffffff" stroke-opacity="0.1"/>
+          <rect x="44" y="110" width="22" height="6" rx="3" fill="#f3d27a"/>
+          <text x="44" y="131" fill="#ffffff" font-family="Inter, sans-serif" font-size="9" font-weight="600">e-Services</text>
+          <text x="44" y="143" fill="#94a3b8" font-family="Inter, sans-serif" font-size="7.5">1-Click Filing</text>
+
+          <rect x="148" y="100" width="104" height="54" rx="8" fill="#132347" stroke="#ffffff" stroke-opacity="0.1"/>
+          <rect x="158" y="110" width="22" height="6" rx="3" fill="#38bdf8"/>
+          <text x="158" y="131" fill="#ffffff" font-family="Inter, sans-serif" font-size="9" font-weight="600">Clear Guides</text>
+          <text x="158" y="143" fill="#94a3b8" font-family="Inter, sans-serif" font-size="7.5">Accessible IA</text>
+
+          <rect x="262" y="100" width="104" height="54" rx="8" fill="#132347" stroke="#ffffff" stroke-opacity="0.1"/>
+          <rect x="272" y="110" width="22" height="6" rx="3" fill="#34d399"/>
+          <text x="272" y="131" fill="#ffffff" font-family="Inter, sans-serif" font-size="9" font-weight="600">Brand Identity</text>
+          <text x="272" y="143" fill="#94a3b8" font-family="Inter, sans-serif" font-size="7.5">Modern UI Kit</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE RENDERERS & EVENT HANDLERS
+    // =========================================================================
+    let activeCompFilter = 'All';
+    let activeProjFilter = 'All';
+    let activeTrophyFilter = 'All';
+
+    // Render Interactive Radar Nodes
+    function initRadarChart() {
+      const nodesGroup = document.getElementById('radar-nodes');
+      if (!nodesGroup) return;
+
+      nodesGroup.innerHTML = RADAR_AXES.map((axis, idx) => `
+        <g class="cursor-pointer group" tabindex="0" role="button" aria-label="${axis.label}"
+           onmouseenter="selectRadarAxis(${idx})"
+           onclick="selectRadarAxis(${idx})"
+           onfocus="selectRadarAxis(${idx})">
+          <circle cx="${axis.x}" cy="${axis.y}" r="14" fill="transparent" />
+          <circle cx="${axis.x}" cy="${axis.y}" r="5.5" fill="#0d152a" stroke="#f3d27a" stroke-width="2.5" />
+        </g>
+      `).join('');
+    }
+
+    function selectRadarAxis(index) {
+      const axis = RADAR_AXES[index];
+      if (!axis) return;
+      document.getElementById('radar-axis-title').textContent = axis.label;
+      document.getElementById('radar-axis-tag').textContent = axis.tag;
+      document.getElementById('radar-axis-desc').textContent = axis.desc;
+    }
+
+    // Render Competency Matrix Cards
+    function renderCompetencies() {
+      const grid = document.getElementById('competency-grid');
+      if (!grid) return;
+
+      const items = activeCompFilter === 'All'
+        ? COMPETENCIES
+        : COMPETENCIES.filter((c) => c.category === activeCompFilter);
+
+      grid.innerHTML = items.map((item) => {
+        const isGold = item.category === 'UI/UX & Product' || item.category === 'Leadership & Soft Skills';
+        return `
+          <div class="bento-card rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 hover:border-royal/50 dark:hover:border-champagne/45 p-4 shadow-glass-light dark:shadow-glass flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-block rounded-md ${isGold ? 'bg-champagne/15 text-champagne-dark dark:text-champagne-light' : 'bg-royal/10 dark:bg-royal/20 text-royal-deep dark:text-royal-bright'} px-2 py-0.5 font-mono text-[10px] font-semibold">
+                  ${item.category}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                ${item.name}
+              </h3>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${item.context}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Featured Projects Cards
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      const items = activeProjFilter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === activeProjFilter);
+
+      grid.innerHTML = items.map((proj) => `
+        <article onclick="openCaseStudy('${proj.id}')"
+                 class="group bento-card rounded-3xl overflow-hidden bg-white/90 dark:bg-obsidian-800/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 hover:border-royal dark:hover:border-champagne/50 shadow-glass-light dark:shadow-glass hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer">
+          <div>
+            <!-- Embedded Custom Visual Mockup -->
+            <div class="relative overflow-hidden border-b border-slate-200/70 dark:border-white/10">
+              <div class="transition-transform duration-500 group-hover:scale-[1.03]">
+                ${getProjectMockupSVG(proj.id)}
+              </div>
+              <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                <span class="rounded-lg bg-obsidian-950/85 text-white border border-white/15 backdrop-blur-md px-2.5 py-1 font-mono text-[11px] font-bold">
+                  ${proj.year}
+                </span>
+                ${proj.badge ? `
+                  <span class="rounded-lg bg-champagne text-obsidian-950 px-2.5 py-1 text-[11px] font-extrabold shadow-md">
+                    ${proj.badge}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-royal dark:text-royal-bright mb-1.5">
+                ${proj.category}
+              </p>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-royal dark:group-hover:text-champagne-light transition-colors leading-snug mb-2.5">
+                ${proj.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${proj.summary}
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Tags & Case Study Trigger -->
+          <div class="px-6 pb-6 pt-3 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.tags.map((tag) => `
+                <span class="rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-700 dark:text-slate-300">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+
+            <span class="no-print shrink-0 inline-flex items-center gap-1 text-xs font-bold text-royal dark:text-champagne-light group-hover:translate-x-0.5 transition-transform">
+              <span>Inspect</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render Trophy Room Cards
+    function renderTrophies() {
+      const grid = document.getElementById('trophy-grid');
+      if (!grid) return;
+
+      const items = activeTrophyFilter === 'All'
+        ? ACHIEVEMENTS
+        : ACHIEVEMENTS.filter((a) => a.category === activeTrophyFilter);
+
+      grid.innerHTML = items.map((ach) => `
+        <div class="bento-card rounded-2xl bg-white/85 dark:bg-obsidian-800/80 backdrop-blur-xl border ${ach.highlight ? 'border-champagne/50' : 'border-slate-200/80 dark:border-white/10'} p-4 shadow-glass-light dark:shadow-glass flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="rounded-md ${ach.category === 'Tech & Design' ? 'bg-royal/15 text-royal-deep dark:text-royal-bright' : 'bg-champagne/15 text-champagne-dark dark:text-champagne-light'} px-2 py-0.5 font-mono text-[10px] font-semibold">
+                ${ach.category}
+              </span>
+              <span class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">${ach.year}</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white leading-snug">
+              ${ach.title}
+            </h4>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300">
+            ${ach.org}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    // Open Case Study Modal
+    function openCaseStudy(projectId) {
+      const proj = PROJECTS.find((p) => p.id === projectId);
+      const modal = document.getElementById('case-study-modal');
+      if (!proj || !modal) return;
+
+      document.getElementById('cs-year').textContent = proj.year;
+      document.getElementById('cs-category').textContent = proj.category;
+      document.getElementById('cs-title').textContent = proj.title;
+      document.getElementById('cs-problem').textContent = proj.problem;
+      document.getElementById('cs-solution').textContent = proj.solution;
+      document.getElementById('cs-role').textContent = proj.role;
+      document.getElementById('cs-impact').textContent = proj.impact;
+      document.getElementById('cs-visual-preview').innerHTML = getProjectMockupSVG(proj.id);
+
+      const badgeEl = document.getElementById('cs-badge');
+      if (proj.badge) {
+        badgeEl.textContent = proj.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      document.getElementById('cs-tags').innerHTML = proj.tags.map((tag) => `
+        <span class="rounded-xl bg-royal/10 dark:bg-royal/20 border border-royal/25 px-3 py-1 font-mono text-xs font-semibold text-royal-deep dark:text-royal-bright">
+          ${tag}
+        </span>
+      `).join('');
+
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      } else {
+        modal.setAttribute('open', '');
+      }
+    }
+
+    function closeCaseStudy() {
+      const modal = document.getElementById('case-study-modal');
+      if (!modal) return;
+      if (typeof modal.close === 'function') {
+        modal.close();
+      } else {
+        modal.removeAttribute('open');
+      }
+    }
+
+    // Portrait Fallback Handler
+    function handlePortraitFallback(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById('portrait-fallback-svg');
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE EFFECTS: 3D TILT, TYPEWRITER, SPOTLIGHT, COUNTERS, SCROLL-SPY
+    // =========================================================================
+    function initPortrait3DTilt() {
+      const stage = document.getElementById('portrait-stage');
+      const card = document.getElementById('portrait-card-3d');
+      if (!stage || !card) return;
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = x * 14;
+        const rotateX = -y * 14;
+        card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    function initRoleTypewriter() {
+      const target = document.getElementById('role-typewriter');
+      if (!target) return;
+
+      const roles = [
+        'Business Information Systems Undergraduate',
+        'UI/UX & Digital Product Designer',
+        'Database & Data Analytics Enthusiast'
+      ];
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let deleting = true;
+
+      function tick() {
+        const current = roles[roleIdx];
+        if (deleting) {
+          charIdx--;
+          target.textContent = current.substring(0, charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(tick, 350);
+            return;
+          }
+          setTimeout(tick, 28);
+        } else {
+          charIdx++;
+          target.textContent = current.substring(0, charIdx);
+          if (charIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 2400);
+            return;
+          }
+          setTimeout(tick, 45);
+        }
+      }
+
+      setTimeout(tick, 2200);
+    }
+
+    function initCursorSpotlight() {
+      window.addEventListener('pointermove', (e) => {
+        document.documentElement.style.setProperty('--spotlight-x', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--spotlight-y', `${e.clientY}px`);
+      }, { passive: true });
+    }
+
+    function initCounters() {
+      const counters = document.querySelectorAll('.stat-counter');
+      if (!counters.length) return;
+
+      const animateCounter = (el) => {
+        const target = parseInt(el.getAttribute('data-target') || '0', 10);
+        const duration = 1100;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      };
+
+      if (!('IntersectionObserver' in window)) {
+        counters.forEach(animateCounter);
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+
+      counters.forEach((c) => observer.observe(c));
+    }
+
+    function initScrollRevealAndSpy() {
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+        reveals.forEach((el) => revealObs.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Active Scroll-Spy for Sticky Nav
+      const sections = ['hero', 'skills', 'projects', 'journey', 'contact'];
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 140;
+        let currentSection = 'hero';
+
+        sections.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= scrollPos) {
+            currentSection = id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav') === currentSection;
+          if (isMatch) {
+            link.classList.add('bg-royal/15', 'text-royal-deep', 'dark:bg-white/10', 'dark:text-champagne-light', 'font-semibold');
+          } else {
+            link.classList.remove('bg-royal/15', 'text-royal-deep', 'dark:bg-white/10', 'dark:text-champagne-light', 'font-semibold');
+          }
+        });
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // 5. FILTER CONTROLS, CLIPBOARD, COMPOSER & THEME TOGGLE
+    // =========================================================================
+    function initFilterGroups() {
+      // Competency filters
+      document.querySelectorAll('.comp-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCompFilter = btn.getAttribute('data-comp-filter') || 'All';
+          document.querySelectorAll('.comp-filter-btn').forEach((b) => {
+            const selected = b === btn;
+            b.className = selected
+              ? 'comp-filter-btn active rounded-xl px-3.5 py-2 text-xs font-semibold bg-royal text-white shadow-sm transition-all cursor-pointer'
+              : 'comp-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+          });
+          renderCompetencies();
+        });
+      });
+
+      // Project filters
+      document.querySelectorAll('.proj-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeProjFilter = btn.getAttribute('data-proj-filter') || 'All';
+          document.querySelectorAll('.proj-filter-btn').forEach((b) => {
+            const selected = b === btn;
+            b.className = selected
+              ? 'proj-filter-btn active rounded-xl px-3.5 py-2 text-xs font-semibold bg-royal text-white shadow-sm transition-all cursor-pointer'
+              : 'proj-filter-btn rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+          });
+          renderProjects();
+        });
+      });
+
+      // Trophy filters
+      document.querySelectorAll('.trophy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTrophyFilter = btn.getAttribute('data-trophy-filter') || 'All';
+          document.querySelectorAll('.trophy-btn').forEach((b) => {
+            const selected = b === btn;
+            b.className = selected
+              ? 'trophy-btn active rounded-lg px-2.5 py-1 text-xs font-semibold bg-champagne text-obsidian-950 transition-all cursor-pointer'
+              : 'trophy-btn rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+          });
+          renderTrophies();
+        });
+      });
+    }
+
+    function initMessageComposer() {
+      const form = document.getElementById('quick-message-form');
+      const copyBtn = document.getElementById('copy-draft-btn');
+
+      const buildDraft = () => {
+        const name = (document.getElementById('sender-name')?.value || '').trim() || 'A Connection';
+        const topic = document.getElementById('sender-topic')?.value || 'Portfolio Inquiry';
+        const message = (document.getElementById('sender-message')?.value || '').trim();
+        const subject = `[Portfolio] ${topic} — from ${name}`;
+        const body = `Hello Pasinjith,\n\n${message}\n\nBest regards,\n${name}`;
+        return { subject, body };
+      };
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const { subject, body } = buildDraft();
+          const mailtoUrl = `mailto:npasinjith@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          showToast('Opening email draft to npasinjith@gmail.com');
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const { subject, body } = buildDraft();
+          copyText(`To: npasinjith@gmail.com\nSubject: ${subject}\n\n${body}`, 'Email draft copied to clipboard');
+        });
+      }
+    }
+
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Fallback ignored gracefully
+      }
+      document.body.removeChild(textarea);
+      showToast(message || `Copied: ${text}`);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const label = document.getElementById('toast-message');
+      if (!toast || !label) return;
+
+      label.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function initThemeAndMobileMenu() {
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          showToast(isDark ? 'Switched to Midnight Obsidian theme' : 'Switched to Daylight Glass theme');
+        });
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+
+      if (menuBtn && menu) {
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          menu.classList.toggle('hidden', expanded);
+          openIcon.classList.toggle('hidden', !expanded);
+          closeIcon.classList.toggle('hidden', expanded);
+        });
+
+        menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menu.classList.add('hidden');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+          });
+        });
+      }
+    }
+
+    // Bootstrap Application
+    document.addEventListener('DOMContentLoaded', () => {
+      initRadarChart();
+      renderCompetencies();
+      renderProjects();
+      renderTrophies();
+      initFilterGroups();
+      initPortrait3DTilt();
+      initRoleTypewriter();
+      initCursorSpotlight();
+      initCounters();
+      initScrollRevealAndSpy();
+      initMessageComposer();
+      initThemeAndMobileMenu();
+
+      const modal = document.getElementById('case-study-modal');
+      document.getElementById('close-cs-modal')?.addEventListener('click', closeCaseStudy);
+      document.getElementById('done-cs-modal')?.addEventListener('click', closeCaseStudy);
+      modal?.addEventListener('click', (e) => {
+        const rect = modal.getBoundingClientRect();
+        if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+          closeCaseStudy();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
