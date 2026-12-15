@@ -335,6 +335,13 @@
                 </svg>
                 <span>12th April 2004</span>
               </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 px-3.5 py-2 text-slate-700 dark:text-slate-200">
+                <svg class="w-4 h-4 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>No 825/A Elabada Road, Ingiriya</span>
+              </span>
 
               <button type="button" onclick="copyText('npasinjith@gmail.com', 'Email copied: npasinjith@gmail.com')"
                       class="no-print inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-white/5 hover:border-royal dark:hover:border-royal-bright border border-slate-200 dark:border-white/10 px-3.5 py-2 text-slate-700 dark:text-slate-200 shadow-sm transition-all cursor-pointer">
@@ -383,7 +390,7 @@
                   <div class="aspect-[4/5] w-full overflow-hidden bg-obsidian-850 relative">
                     <img
                       id="hero-portrait-img"
-                      src="_DSC2213.jpg"
+                      src="_DSC2213_3.jpg"
                       alt="Gallage Pasinjith Nimsara — Formal Portrait"
                       style="object-fit: cover; object-position: top center;"
                       class="w-full h-full object-cover transition-transform duration-500"
@@ -423,13 +430,13 @@
                   ★
                 </span>
                 <div class="leading-tight">
-                  <p class="text-[11px] font-bold text-champagne-light">Dhack '26 Winner</p>
+                  <p class="text-[11px] font-bold text-champagne-light">Dhack '25 Winner</p>
                   <p class="text-[10px] text-slate-300">2nd Runner Up &bull; Rebranding</p>
                 </div>
               </div>
 
               <!-- Floating Credential Pill 2 (Bottom Right) -->
-              <div class="no-print animate-float-2 absolute bottom-16 -right-3 sm:-right-6 z-20 rounded-2xl bg-obsidian-800/90 text-white border border-royal-bright/40 backdrop-blur-xl px-3.5 py-2 shadow-glass flex items-center gap-2">
+              <div class="no-print animate-float-2 absolute bottom-16 right-1 sm:-right-5 z-20 rounded-2xl bg-obsidian-800/90 text-white border border-royal-bright/40 backdrop-blur-xl px-3.5 py-2 shadow-glass flex items-center gap-2">
                 <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-royal/30 text-royal-bright">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -461,7 +468,7 @@
               <span class="stat-counter font-display font-extrabold text-3xl sm:text-4xl text-champagne-dark dark:text-champagne-light" data-target="7">0</span>
               <span class="font-display font-bold text-xl text-royal-bright">+</span>
             </div>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Dhack '26, Inter-Uni &amp; Provincial Titles</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Dhack '25, Inter-Uni &amp; Provincial Titles</p>
           </div>
 
           <div class="bento-card rounded-2xl bg-white/80 dark:bg-obsidian-800/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 shadow-glass-light dark:shadow-glass">
@@ -765,7 +772,7 @@
                   Taxila Central College, Horana
                 </h4>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                  8 A passes, 1 C pass
+                  8 A passes, 1 C pass (English) &bull; Electives: Art, Commerce &amp; ICT
                 </p>
               </article>
             </div>
@@ -1631,8 +1638,15 @@
       }
     }
 
-    // Portrait Fallback Handler
+    // Portrait Fallback Handler (_DSC2213_3.jpg -> _DSC2213_2.jpg -> _DSC2213.jpg -> PN SVG)
     function handlePortraitFallback(imgEl) {
+      const fallbacks = ['_DSC2213_2.jpg', '_DSC2213.jpg'];
+      const step = parseInt(imgEl.dataset.fallbackStep || '0', 10);
+      if (step < fallbacks.length) {
+        imgEl.dataset.fallbackStep = String(step + 1);
+        imgEl.src = fallbacks[step];
+        return;
+      }
       imgEl.classList.add('hidden');
       const fallback = document.getElementById('portrait-fallback-svg');
       if (fallback) {
